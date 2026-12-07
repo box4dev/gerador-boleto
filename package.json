@@ -68,11 +68,11 @@
     "sample:stdin": "node example/stdin-json.mjs < example/payload.json"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.15",
-    "tsup": "^8.5.1",
-    "tsx": "^4.21.0",
-    "typescript": "^5.7.3",
-    "@types/node": "^22.13.1"
+    "@biomejs/biome": "2.6.10",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "@types/node": "^22.19.19"
   },
   "devEngines": {
     "packageManager": {

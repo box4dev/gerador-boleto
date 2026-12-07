@@ -4,7 +4,12 @@ import type { BankModule, BoletoRuntime } from '../types.js';
 import { zeroPad } from '../util/string.js';
 
 export const santander: BankModule = {
-  options: { codigo: '033' },
+  options: {
+    codigo: '033',
+    carteiras: [101, 102, 201, 104],
+    digitosCarteira: 3,
+    digitosNossoNumero: { min: 12, max: 12 },
+  },
 
   codBarras(boleto: BoletoRuntime): string {
     const codigoBanco = santander.options.codigo;

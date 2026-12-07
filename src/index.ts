@@ -17,8 +17,8 @@ import { gerarBoleto as internalGerar } from './generator';
  * // 2. Geração com campos essenciais (Uso Ideal)
  * const boletoComDados = gerarBoleto({
  * banco: 'bradesco',
- * dataEmissao: '15/05/2026',
- * dataVencimento: '25/05/2026',
+ * dataEmissao: '2026-05-15',
+ * dataVencimento: '2026-05-25',
  * valorDocumento: 99900,
  * nossoNumero: '12345678901',
  * agencia: '1229',

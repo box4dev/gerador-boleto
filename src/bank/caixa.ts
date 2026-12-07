@@ -37,7 +37,12 @@ function montarCampoLivre(cedente6: string, dvCedente: number, nossoNumero17: st
 }
 
 export const caixa: BankModule = {
-  options: { codigo: '104' },
+  options: {
+    codigo: '104',
+    carteiras: [14, 24, 2, 1, 11, 82],
+    digitosCarteira: 2,
+    digitosNossoNumero: { min: 15, max: 17 },
+  },
 
   codBarras(boleto: BoletoRuntime): string {
     const codigoBanco = caixa.options.codigo;

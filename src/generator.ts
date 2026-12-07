@@ -1,7 +1,7 @@
 import { banks as banksRegistry, getBank } from './bank/registry.js';
 import { Boleto } from './boleto.js';
 import { serializeBoleto } from './serializer.js';
-import type { BankId, BoletoInput, BoletoJsonOutput, BoletoRuntime } from './types.js';
+import type { BankId, BankOptions, BoletoInput, BoletoJsonOutput, BoletoRuntime } from './types.js';
 import { normalizeDate, utcToday } from './util/date.js';
 import { randomInt } from './util/random.js';
 import { capitalize, zeroPad } from './util/string.js';
@@ -57,59 +57,18 @@ export function criarBoleto(input: Partial<BoletoInput>): BoletoJsonOutput {
 }
 
 /**
- * Configurações de carteiras por banco conforme especificações.
+ * Seleciona e formata uma carteira aleatória válida conforme as opções do banco.
  */
-const CARTEIRAS_POR_BANCO: Record<BankId, number[]> = {
-  bradesco: [9, 4, 6, 21, 22, 25, 26, 19],
-  caixa: [14, 24, 2, 1, 11, 82],
-  santander: [101, 102, 201, 104],
-  itau: [104, 109, 112, 175],
-};
-
-/**
- * Configurações de dígitos para carteira por banco.
- */
-const DIGITOS_CARTEIRA: Record<BankId, number> = {
-  bradesco: 2,
-  caixa: 2,
-  santander: 3,
-  itau: 3,
-};
-
-/**
- * Configurações de dígitos para Nosso Número por banco.
- * Nota: Santander usa 12 dígitos + DV calculado pelo banco.
- * Nota: Itaú usa 8 dígitos + DV calculado pelo banco.
- */
-const DIGITOS_NOSSO_NUMERO: Record<BankId, { min: number; max: number }> = {
-  bradesco: { min: 11, max: 11 },
-  caixa: { min: 15, max: 17 },
-  santander: { min: 12, max: 12 },
-  itau: { min: 8, max: 8 },
-};
-
-/**
- * Seleciona uma carteira aleatória válida para o banco especificado.
- */
-function escolherCarteira(banco: BankId): number {
-  const carteiras = CARTEIRAS_POR_BANCO[banco];
-  const index = Math.floor(Math.random() * carteiras.length);
-  return carteiras[index]!;
+function gerarCarteira(options: BankOptions): string {
+  const index = randomInt(0, options.carteiras.length - 1);
+  return zeroPad(options.carteiras[index]!, options.digitosCarteira);
 }
 
 /**
- * Formata a carteira com zero-padding conforme o banco.
+ * Gera um Nosso Número como string com a quantidade de dígitos especificada pelo banco.
  */
-function formatarCarteira(carteira: number, banco: BankId): string {
-  const digitos = DIGITOS_CARTEIRA[banco];
-  return zeroPad(carteira, digitos);
-}
-
-/**
- * Gera um Nosso Número com o número correto de dígitos para o banco.
- */
-function gerarNossoNumero(banco: BankId): string {
-  const { min, max } = DIGITOS_NOSSO_NUMERO[banco];
+function gerarNossoNumero(options: BankOptions): string {
+  const { min, max } = options.digitosNossoNumero;
   const digitos = min === max ? min : randomInt(min, max);
   let resultado = String(randomInt(1, 9));
   for (let i = 1; i < digitos; i++) {
@@ -123,20 +82,21 @@ function gerarNossoNumero(banco: BankId): string {
  */
 export function gerarBoletoAleatorio(input?: Partial<BoletoInput>): BoletoJsonOutput {
   const bankIds = Object.keys(banksRegistry) as BankId[];
-  const chooseBank = (): BankId => bankIds[Math.floor(Math.random() * bankIds.length)] as BankId;
+  const chooseBank = (): BankId => bankIds[randomInt(0, bankIds.length - 1)]!;
 
   const provided: Partial<BoletoInput> = input ?? {};
   const banco = provided.banco ?? chooseBank();
 
   // Valida se o banco informado existe no registro
-  if (!getBank(banco)) {
+  const bank = getBank(banco);
+  if (!bank) {
     throw new Error('Banco inválido.');
   }
 
   const defaults: Partial<BoletoInput> = {
     banco,
     valorDocumento: randomInt(1, 99_999),
-    nossoNumero: gerarNossoNumero(banco),
+    nossoNumero: gerarNossoNumero(bank.options),
     agencia: randomInt(1, 9_999),
     codigoCedente: randomInt(1, 9_999_999),
   };
@@ -145,8 +105,7 @@ export function gerarBoletoAleatorio(input?: Partial<BoletoInput>): BoletoJsonOu
 
   // Regra de negócio específica: carteiras variam conforme o banco
   if (merged.carteira == null) {
-    const carteiraNumero = escolherCarteira(banco);
-    merged.carteira = formatarCarteira(carteiraNumero, banco);
+    merged.carteira = gerarCarteira(bank.options);
   }
 
   return criarBoleto(merged);

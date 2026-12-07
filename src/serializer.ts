@@ -3,7 +3,7 @@ import type { BoletoJsonOutput } from './types.js';
 
 /** Converte instância de Boleto em objeto JSON-serializável (sem referência ao módulo do banco). */
 export function serializeBoleto(boleto: Boleto): BoletoJsonOutput {
-  const out: BoletoJsonOutput = {};
+  const out: Record<string, string | number | boolean | null | undefined> = {};
   const raw = boleto as unknown as Record<string, unknown>;
   for (const key of Object.keys(raw)) {
     if (key === 'bank') {
@@ -27,5 +27,5 @@ export function serializeBoleto(boleto: Boleto): BoletoJsonOutput {
       out[key] = v;
     }
   }
-  return out;
+  return out as BoletoJsonOutput;
 }

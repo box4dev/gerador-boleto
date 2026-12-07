@@ -9,7 +9,12 @@ import { onlyDigits, zeroPad } from '../util/string.js';
 const CARTEIRAS_SIMPLES = [126, 131, 146, 150, 168];
 
 export const itau: BankModule = {
-  options: { codigo: '341' },
+  options: {
+    codigo: '341',
+    carteiras: [104, 109, 112, 175],
+    digitosCarteira: 3,
+    digitosNossoNumero: { min: 8, max: 8 },
+  },
 
   codBarras(boleto: BoletoRuntime): string {
     const codigoBanco = itau.options.codigo;

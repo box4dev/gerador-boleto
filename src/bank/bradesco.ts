@@ -3,7 +3,12 @@ import type { BankModule, BoletoRuntime } from '../types.js';
 import { zeroPad } from '../util/string.js';
 
 export const bradesco: BankModule = {
-  options: { codigo: '237' },
+  options: {
+    codigo: '237',
+    carteiras: [9, 4, 6, 21, 22, 25, 26, 19],
+    digitosCarteira: 2,
+    digitosNossoNumero: { min: 11, max: 11 },
+  },
 
   codBarras(boleto: BoletoRuntime): string {
     const codigoBanco = bradesco.options.codigo;

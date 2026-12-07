@@ -23,12 +23,29 @@ export type BoletoRuntime = BoletoInputBase & {
 };
 
 /** Saída JSON-serializável (datas ISO) */
-export type BoletoJsonOutput = {
+export interface BoletoJsonOutput {
+  banco: BankId;
+  codigoBanco: string;
+  codigoBarras: string;
+  linhaDigitavel: string;
+  dataEmissao: string;
+  dataVencimento: string;
+  valorDocumento: number | string;
+  nossoNumero: number | string;
+  nossoNumeroDv: number;
+  agencia: number | string;
+  codigoCedente: number | string;
+  carteira: number | string;
+  localPagamento: string;
+  instrucoesPagamento: string;
   [key: string]: string | number | boolean | null | undefined;
-};
+}
 
 export interface BankOptions {
   codigo: string;
+  carteiras: readonly number[];
+  digitosCarteira: number;
+  digitosNossoNumero: { readonly min: number; readonly max: number };
 }
 
 export interface BankModule {

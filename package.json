@@ -69,10 +69,10 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@types/node": "^24.19.4",
     "tsup": "^9.0.0",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3",
-    "@types/node": "^22.19.19"
+    "typescript": "^6.0.3"
   },
   "devEngines": {
     "packageManager": {

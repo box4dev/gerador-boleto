@@ -12,5 +12,5 @@ export const banks: Record<BankId, BankModule> = {
 };
 
 export function getBank(id: string): BankModule | undefined {
-  return banks[id as BankId];
+  return Object.hasOwn(banks, id) ? banks[id as BankId] : undefined;
 }

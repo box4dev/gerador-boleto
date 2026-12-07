@@ -1,6 +1,33 @@
 import { mod11 } from './algorithm/checksum.js';
-import { banks } from './bank/registry.js';
+import { getBank } from './bank/registry.js';
 import type { BankModule, BoletoRuntime } from './types.js';
+
+const RESERVED_KEYS = new Set(['bank', '_calculate', '__proto__', 'prototype', 'constructor']);
+
+function assertValidNumericField(name: string, value: number | string, maxDigits?: number): void {
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value) || !Number.isInteger(value) || value < 0) {
+      throw new Error(`Campo "${name}" inválido: esperado inteiro não negativo.`);
+    }
+    if (maxDigits !== undefined && String(value).length > maxDigits) {
+      throw new Error(`Campo "${name}" excede o máximo de ${maxDigits} dígitos.`);
+    }
+    return;
+  }
+
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (trimmed.length === 0 || !/^\d+$/.test(trimmed)) {
+      throw new Error(`Campo "${name}" inválido: esperado apenas dígitos.`);
+    }
+    if (maxDigits !== undefined && trimmed.length > maxDigits) {
+      throw new Error(`Campo "${name}" excede o máximo de ${maxDigits} dígitos.`);
+    }
+    return;
+  }
+
+  throw new Error(`Campo "${name}" inválido.`);
+}
 
 export class Boleto {
   bank: BankModule;
@@ -24,19 +51,28 @@ export class Boleto {
   [key: string]: unknown;
 
   constructor(input: BoletoRuntime) {
-    const bank = banks[input.banco];
+    const bank = getBank(input.banco);
     if (!bank) {
       throw new Error('Banco inválido.');
     }
 
-    this.bank = bank;
+    assertValidNumericField('valorDocumento', input.valorDocumento, 10);
+    assertValidNumericField('nossoNumero', input.nossoNumero);
+    assertValidNumericField('agencia', input.agencia);
+    assertValidNumericField('codigoCedente', input.codigoCedente);
+    assertValidNumericField('carteira', input.carteira);
 
     /**
-     * Mescla todas as propriedades do input na instância.
-     * Isso garante que campos informativos (localPagamento, instrucoesPagamento)
-     * e metadados customizados sejam preservados no JSON de saída.
+     * Mescla apenas propriedades próprias e não reservadas do input na instância.
+     * Evita sobrescrita de membros internos (bank, _calculate) e prototype pollution.
      */
-    Object.assign(this, input);
+    for (const key of Object.keys(input)) {
+      if (!RESERVED_KEYS.has(key)) {
+        this[key] = input[key];
+      }
+    }
+
+    this.bank = bank;
 
     this._calculate();
   }
@@ -48,6 +84,12 @@ export class Boleto {
 
     // A instância atual agora contém todos os dados necessários para o cálculo do banco
     this.codigoBarras = this.bank.codBarras(this as unknown as BoletoRuntime);
+    if (!/^\d{44}$/.test(this.codigoBarras)) {
+      throw new Error(
+        `Código de barras inválido: esperado 44 dígitos, obtido "${this.codigoBarras}".`,
+      );
+    }
+
     this.linhaDigitavel = this.bank.linhaDigitavel(this.codigoBarras);
   }
 }

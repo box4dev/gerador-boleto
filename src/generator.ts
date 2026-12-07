@@ -1,4 +1,4 @@
-import { banks as banksRegistry } from './bank/registry.js';
+import { banks as banksRegistry, getBank } from './bank/registry.js';
 import { Boleto } from './boleto.js';
 import { serializeBoleto } from './serializer.js';
 import type { BankId, BoletoInput, BoletoJsonOutput, BoletoRuntime } from './types.js';
@@ -108,12 +108,14 @@ function formatarCarteira(carteira: number, banco: BankId): string {
 /**
  * Gera um Nosso Número com o número correto de dígitos para o banco.
  */
-function gerarNossoNumero(banco: BankId): number {
+function gerarNossoNumero(banco: BankId): string {
   const { min, max } = DIGITOS_NOSSO_NUMERO[banco];
   const digitos = min === max ? min : randomInt(min, max);
-  const minValor = 10 ** (digitos - 1);
-  const maxValor = 10 ** digitos - 1;
-  return randomInt(minValor, maxValor);
+  let resultado = String(randomInt(1, 9));
+  for (let i = 1; i < digitos; i++) {
+    resultado += String(randomInt(0, 9));
+  }
+  return resultado;
 }
 
 /**
@@ -127,7 +129,7 @@ export function gerarBoletoAleatorio(input?: Partial<BoletoInput>): BoletoJsonOu
   const banco = provided.banco ?? chooseBank();
 
   // Valida se o banco informado existe no registro
-  if (!banksRegistry[banco]) {
+  if (!getBank(banco)) {
     throw new Error('Banco inválido.');
   }
 

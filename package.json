@@ -49,7 +49,7 @@
   },
   "scripts": {
     "prepublishOnly": "npm run build && npm run test",
-    "build": "tsup",
+    "build": "tsdown",
     "typecheck": "tsc --noEmit",
     "biome:format": "biome format --write",
     "biome:lint": "biome lint --write",
@@ -69,10 +69,10 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@types/node": "^24.19.4",
-    "tsup": "^9.0.0",
+    "@types/node": "^26.6.11",
+    "tsdown": "^0.23.8",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "devEngines": {
     "packageManager": {

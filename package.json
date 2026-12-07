@@ -12,6 +12,7 @@
     "cobrança",
     "bradesco",
     "caixa",
+    "itau",
     "santander"
   ],
   "author": "Box4Dev",
@@ -32,9 +33,14 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "sideEffects": false,
@@ -48,7 +54,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "prepublishOnly": "npm run build && npm run test",
+    "prepublishOnly": "pnpm run build && pnpm run test",
     "build": "tsdown",
     "typecheck": "tsc --noEmit",
     "biome:format": "biome format --write",
@@ -59,13 +65,13 @@
     "test:unit": "node --import tsx --test test/unit/**/*.test.ts",
     "test:e2e": "node --import tsx --test test/e2e/**/*.test.ts",
     "test:watch": "node --import tsx --test --watch test/**/*.test.ts",
-    "sample:vazio": "node example/test-vazio.mjs",
-    "sample:bancos": "node example/test-bancos.mjs",
-    "sample:bradesco": "node example/test-bradesco.mjs",
-    "sample:caixa": "node example/test-caixa.mjs",
-    "sample:itau": "node example/test-itau.mjs",
-    "sample:santander": "node example/test-santander.mjs",
-    "sample:stdin": "node example/stdin-json.mjs < example/payload.json"
+    "sample:vazio": "node sample/test-vazio.mjs",
+    "sample:bancos": "node sample/test-bancos.mjs",
+    "sample:bradesco": "node sample/test-bradesco.mjs",
+    "sample:caixa": "node sample/test-caixa.mjs",
+    "sample:itau": "node sample/test-itau.mjs",
+    "sample:santander": "node sample/test-santander.mjs",
+    "sample:stdin": "node sample/stdin-json.mjs < sample/payload.json"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

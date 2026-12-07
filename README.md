@@ -64,7 +64,7 @@ Todos os campos são opcionais.
 Caso não sejam informados, o banco e os valores de entrada serão escolhidos aleatoriamente
 
 
-### Sem imformar parâmetros
+### Sem informar parâmetros
 
 ```javascript
 const dados = gerarBoleto();
@@ -85,7 +85,7 @@ console.log(dados);
   dataEmissao: '2026-05-13T00:00:00.000Z',
   dataVencimento: '2026-05-18T00:00:00.000Z',
   valorDocumento: 99668,
-  nossoNumero: 918340071742,
+  nossoNumero: '918340071742',
   nossoNumeroDv: 3,
   agencia: 1674,
   codigoCedente: 257089,
@@ -146,15 +146,6 @@ console.log(
   })
 );
 ```
-
-## Bancos suportados (`banco`)
-
-| Valor       | Descrição         |
-| ----------- | ----------------- |
-| `santander` | Santander (033)   |
-| `bradesco`  | Bradesco (237)    |
-| `caixa`     | Caixa SIGCB (104) |
-| `itau`      | Itaú (341)        |
 
 ## Contribuição
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { mod10, mod11 } from '../../../src/algorithm/checksum.js';
+import { mod10, mod11 } from '../../../src/algorithm/checksum.ts';
 
 describe('Unit › Checksum › mod11', () => {
   // ─── Testes Positivos ─────────────────────────────────

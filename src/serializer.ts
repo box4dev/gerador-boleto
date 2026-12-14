@@ -1,5 +1,5 @@
-import type { Boleto } from './boleto.js';
-import type { BoletoJsonOutput } from './types.js';
+import type { Boleto } from './boleto.ts';
+import type { BoletoJsonOutput } from './types.ts';
 
 /** Converte instância de Boleto em objeto JSON-serializável (sem referência ao módulo do banco). */
 export function serializeBoleto(boleto: Boleto): BoletoJsonOutput {

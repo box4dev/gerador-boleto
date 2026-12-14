@@ -1,10 +1,14 @@
-import { mod11 } from './algorithm/checksum.js';
-import { getBank } from './bank/registry.js';
-import type { BankModule, BoletoRuntime } from './types.js';
+import { mod11 } from './algorithm/checksum.ts';
+import { getBank } from './bank/registry.ts';
+import type { BankModule, BoletoRuntime } from './types.ts';
 
 const RESERVED_KEYS = new Set(['bank', '_calculate', '__proto__', 'prototype', 'constructor']);
 
-function assertValidNumericField(name: string, value: number | string, maxDigits?: number): void {
+function sanitizeNumericField(
+  name: string,
+  value: number | string,
+  maxDigits?: number,
+): number | string {
   if (typeof value === 'number') {
     if (!Number.isFinite(value) || !Number.isInteger(value) || value < 0) {
       throw new Error(`Campo "${name}" inválido: esperado inteiro não negativo.`);
@@ -12,7 +16,7 @@ function assertValidNumericField(name: string, value: number | string, maxDigits
     if (maxDigits !== undefined && String(value).length > maxDigits) {
       throw new Error(`Campo "${name}" excede o máximo de ${maxDigits} dígitos.`);
     }
-    return;
+    return value;
   }
 
   if (typeof value === 'string') {
@@ -23,14 +27,14 @@ function assertValidNumericField(name: string, value: number | string, maxDigits
     if (maxDigits !== undefined && trimmed.length > maxDigits) {
       throw new Error(`Campo "${name}" excede o máximo de ${maxDigits} dígitos.`);
     }
-    return;
+    return trimmed;
   }
 
   throw new Error(`Campo "${name}" inválido.`);
 }
 
 export class Boleto {
-  bank: BankModule;
+  #bank: BankModule;
 
   codigoBarras!: string;
   linhaDigitavel!: string;
@@ -56,11 +60,11 @@ export class Boleto {
       throw new Error('Banco inválido.');
     }
 
-    assertValidNumericField('valorDocumento', input.valorDocumento, 10);
-    assertValidNumericField('nossoNumero', input.nossoNumero);
-    assertValidNumericField('agencia', input.agencia);
-    assertValidNumericField('codigoCedente', input.codigoCedente);
-    assertValidNumericField('carteira', input.carteira);
+    const valorDocumento = sanitizeNumericField('valorDocumento', input.valorDocumento, 10);
+    const nossoNumero = sanitizeNumericField('nossoNumero', input.nossoNumero);
+    const agencia = sanitizeNumericField('agencia', input.agencia);
+    const codigoCedente = sanitizeNumericField('codigoCedente', input.codigoCedente);
+    const carteira = sanitizeNumericField('carteira', input.carteira);
 
     /**
      * Mescla apenas propriedades próprias e não reservadas do input na instância.
@@ -72,24 +76,30 @@ export class Boleto {
       }
     }
 
-    this.bank = bank;
+    this.valorDocumento = valorDocumento;
+    this.nossoNumero = nossoNumero;
+    this.agencia = agencia;
+    this.codigoCedente = codigoCedente;
+    this.carteira = carteira;
 
-    this._calculate();
+    this.#bank = bank;
+
+    this.#calculate();
   }
 
-  private _calculate(): void {
-    const codigo = this.bank.options.codigo;
+  #calculate(): void {
+    const codigo = this.#bank.options.codigo;
     this.codigoBanco = `${codigo}-${mod11(codigo)}`;
     this.nossoNumeroDv = mod11(String(this.nossoNumero));
 
     // A instância atual agora contém todos os dados necessários para o cálculo do banco
-    this.codigoBarras = this.bank.codBarras(this as unknown as BoletoRuntime);
+    this.codigoBarras = this.#bank.codBarras(this as unknown as BoletoRuntime);
     if (!/^\d{44}$/.test(this.codigoBarras)) {
       throw new Error(
         `Código de barras inválido: esperado 44 dígitos, obtido "${this.codigoBarras}".`,
       );
     }
 
-    this.linhaDigitavel = this.bank.linhaDigitavel(this.codigoBarras);
+    this.linhaDigitavel = this.#bank.linhaDigitavel(this.codigoBarras);
   }
 }

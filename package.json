@@ -54,17 +54,18 @@
     "node": ">=22"
   },
   "scripts": {
-    "prepublishOnly": "pnpm run build && pnpm run test",
+    "prepublishOnly": "pnpm run build && pnpm run test && pnpm run test:dist",
     "build": "tsdown",
     "typecheck": "tsc --noEmit",
     "biome:format": "biome format --write",
     "biome:lint": "biome lint --write",
     "biome:check": "biome check --write",
     "biome:ci": "biome ci",
-    "test": "node --import tsx --test --experimental-test-coverage test/**/*.test.ts",
-    "test:unit": "node --import tsx --test test/unit/**/*.test.ts",
-    "test:e2e": "node --import tsx --test test/e2e/**/*.test.ts",
-    "test:watch": "node --import tsx --test --watch test/**/*.test.ts",
+    "test": "node --test --experimental-test-coverage --test-coverage-include=src/** --test-coverage-lines=95 --test-coverage-branches=85 --test-coverage-functions=95 test/**/*.test.ts",
+    "test:unit": "node --test test/unit/**/*.test.ts",
+    "test:e2e": "node --test test/e2e/**/*.test.ts",
+    "test:watch": "node --test --watch test/**/*.test.ts",
+    "test:dist": "node --test test/dist.smoke.mjs",
     "sample:vazio": "node sample/test-vazio.mjs",
     "sample:bancos": "node sample/test-bancos.mjs",
     "sample:bradesco": "node sample/test-bradesco.mjs",
@@ -77,7 +78,6 @@
     "@biomejs/biome": "2.6.11",
     "@types/node": "^26.6.12",
     "tsdown": "^0.23.10",
-    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   },
   "devEngines": {

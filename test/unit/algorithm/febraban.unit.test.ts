@@ -4,7 +4,7 @@ import {
   dvBarraModulo11,
   fatorVencimento,
   linhaDigitavelPadrao,
-} from '../../../src/algorithm/febraban.js';
+} from '../../../src/algorithm/febraban.ts';
 
 describe('Unit › FEBRABAN › dvBarraModulo11', () => {
   // ─── Testes Positivos ─────────────────────────────────

@@ -1,6 +1,6 @@
-import { normalizeDate } from '../util/date.js';
-import { zeroPad } from '../util/string.js';
-import { mod10, mod11 } from './checksum.js';
+import { normalizeDate } from '../util/date.ts';
+import { zeroPad } from '../util/string.ts';
+import { mod10, mod11 } from './checksum.ts';
 
 const MS_PER_DAY = 86_400_000;
 const FEBRABAN_BASE_DATE = Date.UTC(1997, 9, 7);

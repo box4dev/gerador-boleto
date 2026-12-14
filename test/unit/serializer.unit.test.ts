@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { Boleto } from '../../src/boleto.js';
-import { serializeBoleto } from '../../src/serializer.js';
+import { Boleto } from '../../src/boleto.ts';
+import { serializeBoleto } from '../../src/serializer.ts';
 
 describe('Unit › Serializer', () => {
   it('deve remover a referência "bank"', () => {

@@ -22,7 +22,7 @@ console.log(
       cedente: 'Empresa Teste LTDA',
       cedenteCnpj: '54811186000198',
       instrucoesPagamento: 'Instrução Teste',
-      identificadorEmissao: '4'
+      identificadorEmissao: '4',
     }),
     null,
     2,

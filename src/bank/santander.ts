@@ -1,7 +1,7 @@
-import { mod11 } from '../algorithm/checksum.js';
-import { dvBarraModulo11, fatorVencimento, linhaDigitavelPadrao } from '../algorithm/febraban.js';
-import type { BankModule, BoletoRuntime } from '../types.js';
-import { zeroPad } from '../util/string.js';
+import { mod11 } from '../algorithm/checksum.ts';
+import { dvBarraModulo11, fatorVencimento, linhaDigitavelPadrao } from '../algorithm/febraban.ts';
+import type { BankModule, BoletoRuntime } from '../types.ts';
+import { zeroPad } from '../util/string.ts';
 
 export const santander: BankModule = {
   options: {

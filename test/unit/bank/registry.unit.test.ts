@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { banks, getBank } from '../../../src/bank/registry.js';
+import { banks, getBank } from '../../../src/bank/registry.ts';
 
 describe('Unit › Bank › Registry', () => {
   // ─── Testes Positivos ─────────────────────────────────

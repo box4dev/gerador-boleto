@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { getBank } from '../../src/bank/registry.js';
-import { gerarBoleto } from '../../src/index.js';
-import type { BankId } from '../../src/types.js';
-import { BRADESCO_COMPLETO } from '../fixtures/boleto-fixtures.js';
+import { getBank } from '../../src/bank/registry.ts';
+import { gerarBoleto } from '../../src/index.ts';
+import type { BankId } from '../../src/types.ts';
+import { BRADESCO_COMPLETO } from '../fixtures/boleto-fixtures.ts';
 
 describe('Unit › Segurança & Integridade', () => {
   describe('Proteção contra prototype lookup no registro de bancos', () => {
@@ -80,6 +80,20 @@ describe('Unit › Segurança & Integridade', () => {
         () => gerarBoleto({ ...BRADESCO_COMPLETO.input, nossoNumero: '' }),
         /Campo "nossoNumero" inválido/,
       );
+    });
+
+    it('deve sanitizar espaços nas bordas de strings numéricas em todos os bancos', () => {
+      const out = gerarBoleto({
+        ...BRADESCO_COMPLETO.input,
+        agencia: `  ${BRADESCO_COMPLETO.input.agencia}  `,
+        codigoCedente: ` ${BRADESCO_COMPLETO.input.codigoCedente} `,
+        nossoNumero: ` ${BRADESCO_COMPLETO.input.nossoNumero} `,
+        carteira: ` ${BRADESCO_COMPLETO.input.carteira} `,
+      });
+
+      assert.equal(out.codigoBarras, BRADESCO_COMPLETO.expected.codigoBarras);
+      assert.equal(out.linhaDigitavel, BRADESCO_COMPLETO.expected.linhaDigitavel);
+      assert.equal(out.agencia, String(BRADESCO_COMPLETO.input.agencia));
     });
   });
 

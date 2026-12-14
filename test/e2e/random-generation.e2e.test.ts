@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { gerarBoleto } from '../../src/index.js';
-import { BANCOS_DISPONIVEIS, CODIGOS_BANCO } from '../fixtures/boleto-fixtures.js';
+import { gerarBoleto } from '../../src/index.ts';
+import { BANCOS_DISPONIVEIS, CODIGOS_BANCO } from '../fixtures/boleto-fixtures.ts';
 import {
   validarCodigoBarras,
   validarConsistenciaBoletoCompleto,
   validarLinhaDigitavel,
-} from '../helpers/febraban-validator.js';
+} from '../helpers/febraban-validator.ts';
 
 describe('E2E › Geração Aleatória', () => {
   // ─── Geração totalmente vazia ─────────────────────────

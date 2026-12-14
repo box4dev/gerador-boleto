@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { Boleto } from '../../src/boleto.js';
-import type { BoletoRuntime } from '../../src/types.js';
+import { Boleto } from '../../src/boleto.ts';
+import type { BoletoRuntime } from '../../src/types.ts';
 
 describe('Unit › Boleto', () => {
   it('deve inicializar com dados corretos e calcular atributos (Bradesco)', () => {
@@ -20,7 +20,7 @@ describe('Unit › Boleto', () => {
 
     assert.equal(boleto.banco, 'bradesco');
     assert.equal(boleto.codigoBanco, '237-2');
-    assert.ok(boleto.bank); // referência ao módulo do banco
+    assert.equal(boleto.bank, undefined); // módulo do banco encapsulado em campo privado (#bank)
     assert.equal(boleto.codigoBarras.length, 44);
     assert.equal(boleto.linhaDigitavel.length, 54);
     assert.equal(boleto.nossoNumeroDv, 0); // O DV calculado para esse nossoNúmero é 0

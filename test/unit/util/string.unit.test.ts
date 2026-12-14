@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { capitalize, onlyDigits, zeroPad } from '../../../src/util/string.js';
+import { capitalize, onlyDigits, zeroPad } from '../../../src/util/string.ts';
 
 describe('Unit › Util › zeroPad', () => {
   it('deve preencher com zeros à esquerda para atingir o comprimento', () => {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { caixa } from '../../../src/bank/caixa.js';
-import type { BoletoRuntime } from '../../../src/types.js';
+import { caixa } from '../../../src/bank/caixa.ts';
+import type { BoletoRuntime } from '../../../src/types.ts';
 
 const makeBoleto = (overrides: Partial<BoletoRuntime> = {}): BoletoRuntime => ({
   banco: 'caixa',

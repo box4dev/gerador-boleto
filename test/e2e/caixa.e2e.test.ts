@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { gerarBoleto } from '../../src/index.js';
+import { gerarBoleto } from '../../src/index.ts';
 import {
   CAIXA_COMPLETO,
   CAIXA_EXAMPLE,
   CAIXA_MASSA_ESPECIFICA,
-} from '../fixtures/boleto-fixtures.js';
+} from '../fixtures/boleto-fixtures.ts';
 import {
   validarCodigoBarras,
   validarConsistenciaBoletoCompleto,
   validarLinhaDigitavel,
-} from '../helpers/febraban-validator.js';
+} from '../helpers/febraban-validator.ts';
 
 describe('E2E › Caixa', () => {
   // ─── Testes Positivos ─────────────────────────────────

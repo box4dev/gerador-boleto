@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { gerarBoleto } from '../../src/index.js';
-import type { BankId } from '../../src/types.js';
+import { gerarBoleto } from '../../src/index.ts';
+import type { BankId } from '../../src/types.ts';
 import {
   BANCOS_DISPONIVEIS,
   BRADESCO_COMPLETO,
   SANTANDER_COMPLETO,
-} from '../fixtures/boleto-fixtures.js';
+} from '../fixtures/boleto-fixtures.ts';
 import {
   validarCodigoBarras,
   validarConsistenciaBoletoCompleto,
-} from '../helpers/febraban-validator.js';
+} from '../helpers/febraban-validator.ts';
 
 describe('E2E › Edge Cases & Cenários Transversais', () => {
   // ─── Banco inválido ───────────────────────────────────

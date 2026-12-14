@@ -16,9 +16,13 @@ concurrency:
 
 jobs:
   ci:
-    name: Build, Test e Quality
+    name: Build, Test e Quality (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
-    
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24, 26]
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -31,7 +35,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version: ${{ matrix.node-version }}
           cache: pnpm
 
       - name: Instalar dependências
@@ -45,5 +49,7 @@ jobs:
       - name: Testes
         run: pnpm run test
 
-      - name: Build
-        run: pnpm run build
+      - name: Build & Smoke Test (ESM/CJS)
+        run: |
+          pnpm run build
+          pnpm run test:dist

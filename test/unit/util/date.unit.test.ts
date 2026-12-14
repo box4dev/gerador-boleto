@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { normalizeDate, utcToday } from '../../../src/util/date.js';
+import { normalizeDate, utcToday } from '../../../src/util/date.ts';
 
 describe('Unit › Util › normalizeDate', () => {
   it('deve aceitar objeto Date válido', () => {

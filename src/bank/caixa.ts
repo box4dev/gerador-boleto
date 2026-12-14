@@ -1,7 +1,7 @@
-import { mod10, mod11 } from '../algorithm/checksum.js';
-import { dvBarraModulo11, fatorVencimento, linhaDigitavelPadrao } from '../algorithm/febraban.js';
-import type { BankModule, BoletoRuntime } from '../types.js';
-import { onlyDigits, zeroPad } from '../util/string.js';
+import { mod11 } from '../algorithm/checksum.ts';
+import { dvBarraModulo11, fatorVencimento, linhaDigitavelPadrao } from '../algorithm/febraban.ts';
+import type { BankModule, BoletoRuntime } from '../types.ts';
+import { onlyDigits, zeroPad } from '../util/string.ts';
 
 /** DV do código do beneficiário (6 posições) — Anexo VI SIGCB */
 function dvCodigoBeneficiario(codigo6: string): number {
@@ -70,19 +70,12 @@ export const caixa: BankModule = {
     const campoLivre25 = montarCampoLivre(codigoBenef, dvBenef, nn17);
 
     const semDv = codigoBanco + moeda + fator + valorDocumento + campoLivre25;
-    const dvGeral = dvBarraModulo11(semDv.substring(0, 4) + semDv.substring(4));
+    const dvGeral = dvBarraModulo11(semDv);
 
     return semDv.substring(0, 4) + String(dvGeral) + semDv.substring(4);
   },
 
   linhaDigitavel(codBarras: string): string {
-    const padrao = linhaDigitavelPadrao(codBarras);
-
-    const campo1 =
-      codBarras.substring(0, 3) + codBarras.substring(3, 4) + codBarras.substring(19, 24);
-    const campo1Dv = String(mod10(campo1));
-    const campo1Fmt = `${(campo1 + campo1Dv).substring(0, 5)}.${(campo1 + campo1Dv).substring(5)}`;
-
-    return `${campo1Fmt}${padrao.substring(padrao.indexOf(' '))}`;
+    return linhaDigitavelPadrao(codBarras);
   },
 };

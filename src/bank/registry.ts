@@ -1,8 +1,8 @@
-import type { BankId, BankModule } from '../types.js';
-import { bradesco } from './bradesco.js';
-import { caixa } from './caixa.js';
-import { itau } from './itau.js';
-import { santander } from './santander.js';
+import type { BankId, BankModule } from '../types.ts';
+import { bradesco } from './bradesco.ts';
+import { caixa } from './caixa.ts';
+import { itau } from './itau.ts';
+import { santander } from './santander.ts';
 
 export const banks: Record<BankId, BankModule> = {
   bradesco,

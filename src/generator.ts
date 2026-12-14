@@ -1,10 +1,10 @@
-import { banks as banksRegistry, getBank } from './bank/registry.js';
-import { Boleto } from './boleto.js';
-import { serializeBoleto } from './serializer.js';
-import type { BankId, BankOptions, BoletoInput, BoletoJsonOutput, BoletoRuntime } from './types.js';
-import { normalizeDate, utcToday } from './util/date.js';
-import { randomInt } from './util/random.js';
-import { capitalize, zeroPad } from './util/string.js';
+import { banks as banksRegistry, getBank } from './bank/registry.ts';
+import { Boleto } from './boleto.ts';
+import { serializeBoleto } from './serializer.ts';
+import type { BankId, BankOptions, BoletoInput, BoletoJsonOutput, BoletoRuntime } from './types.ts';
+import { normalizeDate, utcToday } from './util/date.ts';
+import { randomInt } from './util/random.ts';
+import { capitalize, zeroPad } from './util/string.ts';
 
 /**
  * Normaliza o input bruto do usuário para o formato de runtime.

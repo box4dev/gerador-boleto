@@ -1,7 +1,7 @@
-import { mod10 } from '../algorithm/checksum.js';
-import { dvBarraModulo11, fatorVencimento, linhaDigitavelPadrao } from '../algorithm/febraban.js';
-import type { BankModule, BoletoRuntime } from '../types.js';
-import { onlyDigits, zeroPad } from '../util/string.js';
+import { mod10 } from '../algorithm/checksum.ts';
+import { dvBarraModulo11, fatorVencimento, linhaDigitavelPadrao } from '../algorithm/febraban.ts';
+import type { BankModule, BoletoRuntime } from '../types.ts';
+import { onlyDigits, zeroPad } from '../util/string.ts';
 
 /**
  * Carteiras que usam apenas CARTEIRA/Nosso Número para cálculo do DAC

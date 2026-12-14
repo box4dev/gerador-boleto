@@ -1,6 +1,6 @@
 {
   "name": "@box4dev/gerador-boleto",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "license": "MIT",
   "description": "Gerador de Boleto no padrão FEBRABAN: Linha Digitável e Código de Barras",
   "keywords": [

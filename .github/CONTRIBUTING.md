@@ -18,10 +18,16 @@ Ideias para novos bancos ou melhorias de performance são sempre bem-vindas! Abr
 2. Crie uma branch para sua alteração: `git checkout -b feature/novo-banco`.
 3. Instale as dependências: `pnpm install`.
 4. Faça suas alterações.
-5. **Garanta que os testes passem**: `pnpm test`.
-6. Se adicionou algo novo, adicione um teste correspondente em `src/test/[nome].test.ts`.
-7. Rode o lint para garantir o estilo de código: `biome lint`.
-8. Envie o Pull Request!
+5. **Garanta que lint, tipos, testes e build passem**:
+   ```bash
+   pnpm run biome:ci
+   pnpm run typecheck
+   pnpm run test
+   pnpm run build
+   pnpm run test:dist
+   ```
+6. Se adicionou algo novo, adicione testes correspondentes em `test/unit/` e/ou `test/e2e/`.
+7. Envie o Pull Request!
 
 ## Padrão de Commits
 
@@ -42,47 +48,47 @@ Para manter o histórico do projeto organizado, utilizamos o padrão de [Convent
 
 ## Padrões de Desenvolvimento
 
-- Usamos **TypeScript** para garantir segurança de tipos.
-- Seguimos o estilo de código definido pelo **Biome lint**.
-- Todos os geradores devem residir em dentro de `src/bank`.
-- Mantenha a lógica de geração o mais performática possível.
+- **Zero dependências de runtime**: não adicione pacotes em `dependencies` sem discussão prévia.
+- **Node.js `>=22` com TypeScript nativo**: os testes rodam direto no Node (`node --test`) sem `tsx` nem transpiladores externos.
+  - Use extensão `.ts` explícita em imports relativos (`import { ... } from './arquivo.ts'`).
+  - Use apenas sintaxe apagável (`erasableSyntaxOnly` + `verbatimModuleSyntax`): evite `enum`, `namespace` e *parameter properties* em construtores.
+- **Qualidade e estilo**: seguimos as regras do [Biome](../biome.json) (`pnpm run biome:check` para formatar/corrigir).
+- **Organização**: todos os geradores de bancos residem em `src/bank/` e são registrados em `src/bank/registry.ts` e `BANCOS` (`src/types.ts`).
+- **Cobertura**: `pnpm run test` exige no mínimo **95% de linhas**, **85% de branches** e **95% de funções** em `src/**`.
 
 ## Configuração do Ambiente
+
+Recomenda-se [pnpm](https://pnpm.io/) (versão gerenciada via `devEngines.packageManager` no `package.json`) e Node.js `>=22` (desenvolvimento principal em Node 26).
 
 ```bash
 # Clone o repositório
 git clone https://github.com/box4dev/gerador-boleto.git
-
-# Entre no diretório
 cd gerador-boleto
 
 # Instale as dependências
 pnpm install
 
-# Inicie os testes em modo watch
-pnpm test
-```
-
-Recomenda-se [pnpm](https://pnpm.io/) (`corepack enable` + versão em `packageManager` no `package.json`). Também funciona com npm.
-
-```bash
-pnpm install
-pnpm run build
-pnpm run test
-pnpm run lint
+# Verificação completa
+pnpm run biome:ci
 pnpm run typecheck
+pnpm run test
+pnpm run build
+pnpm run test:dist
+
+# Modo watch durante o desenvolvimento
+pnpm run test:watch
 ```
 
-Scripts de smoke (após `pnpm build` ou `npm run build`):
+Scripts de exemplo (após `pnpm run build`):
 
 ```bash
-node example/test-vazio.mjs
-node example/test-bancos.mjs
-node example/test-bradesco.mjs
-node example/test-caixa.mjs
-node example/test-itau.mjs
-node example/test-santander.mjs
-node example/stdin-json.mjs < example/payload.json
+pnpm run sample:vazio
+pnpm run sample:bancos
+pnpm run sample:bradesco
+pnpm run sample:caixa
+pnpm run sample:itau
+pnpm run sample:santander
+pnpm run sample:stdin
 ```
 
 Agradecemos sua colaboração!

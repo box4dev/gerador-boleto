@@ -41,11 +41,6 @@ import { gerarBoleto as internalGerar } from './generator.ts';
  */
 export const gerarBoleto = internalGerar;
 
-export { BANCOS } from './types.ts';
-export { createSeededRng } from './util/random.ts';
-export { validarCodigoBarras, validarLinhaDigitavel } from './validator.ts';
-
-// Exporta tipos essenciais para o usuário final
 export type {
   BankId,
   BoletoInput,
@@ -56,4 +51,3 @@ export { BANCOS } from './types.ts';
 export type { Rng } from './util/random.ts';
 export { createSeededRng } from './util/random.ts';
 export { validarCodigoBarras, validarLinhaDigitavel } from './validator.ts';
-export type { Rng } from './util/random.ts';

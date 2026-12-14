@@ -6,6 +6,31 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 e este projeto adere ao [Versionamento Semântico](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.1.0] - 2026-12-14
+
+### Adicionado
+- **Validadores FEBRABAN públicos**: exportadas as funções `validarCodigoBarras` e `validarLinhaDigitavel` em `src/validator.ts`.
+- **Geração determinística (`seed` / `rng`)**: exportada `createSeededRng` (Mulberry32 + FNV-1a) e adicionado o segundo parâmetro opcional `gerarBoleto(input?, { seed, rng })` para massa de testes reproduzível sem vazar opções no JSON de saída.
+- **Lista de bancos em tempo de execução**: exportada a constante `BANCOS` (`['bradesco', 'santander', 'caixa', 'itau'] as const`).
+- **Suporte a datas no formato brasileiro (`DD/MM/YYYY`)**: `normalizeDate` agora aceita `DD/MM/YYYY` com validação estrita de calendário (incluindo anos bissextos).
+- **CLI zero-dependência**: adicionada a CLI `gerador-boleto` (`dist/cli.js` via `bin` no `package.json`) usando `node:util` (`parseArgs`), com suporte a geração, `--seed`, `--validar-barras` e `--validar-linha`.
+- **Tipagem de campos opcionais conhecidos** em `BoletoInputBase` (`localPagamento`, `instrucoesPagamento`, `identificadorEmissao`, `numeroDocumento`, `cedente`, `cedenteCnpj`).
+- **Smoke test do pacote compilado** (`test/dist.smoke.mjs` via `pnpm run test:dist`) validando ESM, CJS e CLI.
+- **Guia para agentes de IA** em `AGENTS.md`.
+
+### Alterado
+- **TypeScript nativo no Node (22+/24/26)**: migrados os imports relativos para `.ts` e removidos `tsx` e `esbuild` (`pnpm-workspace.yaml`); testes executados diretamente com `node --test` e thresholds nativos de cobertura (≥ 95% linhas, ≥ 85% branches, ≥ 95% funções).
+- `tsconfig.json` atualizado para `ES2024` com `allowImportingTsExtensions`, `verbatimModuleSyntax` e `erasableSyntaxOnly`.
+- Encapsulados `#bank` e `#calculate` como membros privados reais em `src/boleto.ts` e simplificada a implementação de `src/bank/caixa.ts`.
+- CI atualizado para matrix em Node `[22, 24, 26]` e Release atualizado para Node `26.x`, ambos executando `pnpm run test:dist`.
+- Escopo do Biome expandido para incluir `tsdown.config.ts`, `test/**/*.mjs` e `sample/**/*.{js,mjs}`; dependências de desenvolvimento atualizadas (`@biomejs/biome` 2.6.11, `@types/node` 26.6.12, `tsdown` 0.23.10, `pnpm` ^12.29.0).
+
+### Corrigido
+- Espaços nas bordas de campos numéricos string (ex.: `' 1229 '`) agora são sanitizados antes do cálculo em todos os bancos (corrigindo falha em Bradesco e Santander).
+- Corrigidos JSDoc duplicado e extensão de import em `src/index.ts`, além de limpeza em `sample/validador.js` e documentação (`doc/arquitetura.md`, `.github/CONTRIBUTING.md`).
+
+**Full Changelog**: https://github.com/box4dev/gerador-boleto/compare/v2.0.0...v2.1.0
+
 ## [2.0.0] - 2026-12-07
 
 ### Breaking Changes

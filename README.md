@@ -147,6 +147,38 @@ console.log(
 );
 ```
 
+### Geração determinística (`seed`), validação FEBRABAN e lista de bancos
+
+```typescript
+import {
+  BANCOS,
+  gerarBoleto,
+  validarCodigoBarras,
+  validarLinhaDigitavel,
+} from '@box4dev/gerador-boleto';
+
+// Lista de bancos suportados em tempo de execução
+console.log(BANCOS); // ['bradesco', 'santander', 'caixa', 'itau']
+
+// Datas aceitam Date, ISO (YYYY-MM-DD) ou formato brasileiro (DD/MM/YYYY)
+// A opção `seed` garante resultados determinísticos para testes automatizados
+const boleto = gerarBoleto(
+  { banco: 'itau', dataEmissao: '15/05/2026', dataVencimento: '25/05/2026' },
+  { seed: 'meu-cenario-de-teste' },
+);
+
+validarCodigoBarras(boleto.codigoBarras); // true
+validarLinhaDigitavel(boleto.linhaDigitavel); // true
+```
+
+## Uso via CLI
+
+```bash
+npx @box4dev/gerador-boleto --banco itau --valor 15990 --vencimento 25/05/2026 --seed teste-1
+npx @box4dev/gerador-boleto --validar-barras 3419...
+npx @box4dev/gerador-boleto --validar-linha "34191.09008 ..."
+```
+
 ## Contribuição
 
 Contribuições são muito bem-vindas! Sinta-se à vontade para abrir Issues para reportar bugs ou sugerir novas funcionalidades. Para mais detalhes, veja nosso [Guia de Contribuição](https://github.com/box4dev/gerador-boleto?tab=contributing-ov-file#readme).

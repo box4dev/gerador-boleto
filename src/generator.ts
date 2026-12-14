@@ -1,9 +1,16 @@
 import { banks as banksRegistry, getBank } from './bank/registry.ts';
 import { Boleto } from './boleto.ts';
 import { serializeBoleto } from './serializer.ts';
-import type { BankId, BankOptions, BoletoInput, BoletoJsonOutput, BoletoRuntime } from './types.ts';
+import type {
+  BankId,
+  BankOptions,
+  BoletoInput,
+  BoletoJsonOutput,
+  BoletoRuntime,
+  GerarBoletoOptions,
+} from './types.ts';
 import { normalizeDate, utcToday } from './util/date.ts';
-import { randomInt } from './util/random.ts';
+import { createSeededRng, mathRandom, type Rng, randomInt } from './util/random.ts';
 import { capitalize, zeroPad } from './util/string.ts';
 
 /**
@@ -59,30 +66,44 @@ export function criarBoleto(input: Partial<BoletoInput>): BoletoJsonOutput {
 /**
  * Seleciona e formata uma carteira aleatória válida conforme as opções do banco.
  */
-function gerarCarteira(options: BankOptions): string {
-  const index = randomInt(0, options.carteiras.length - 1);
+function gerarCarteira(options: BankOptions, rng: Rng): string {
+  const index = randomInt(0, options.carteiras.length - 1, rng);
   return zeroPad(options.carteiras[index]!, options.digitosCarteira);
 }
 
 /**
  * Gera um Nosso Número como string com a quantidade de dígitos especificada pelo banco.
  */
-function gerarNossoNumero(options: BankOptions): string {
+function gerarNossoNumero(options: BankOptions, rng: Rng): string {
   const { min, max } = options.digitosNossoNumero;
-  const digitos = min === max ? min : randomInt(min, max);
-  let resultado = String(randomInt(1, 9));
+  const digitos = min === max ? min : randomInt(min, max, rng);
+  let resultado = String(randomInt(1, 9, rng));
   for (let i = 1; i < digitos; i++) {
-    resultado += String(randomInt(0, 9));
+    resultado += String(randomInt(0, 9, rng));
   }
   return resultado;
+}
+
+function resolveRng(options?: GerarBoletoOptions): Rng {
+  if (options?.rng) {
+    return options.rng;
+  }
+  if (options?.seed !== undefined) {
+    return createSeededRng(options.seed);
+  }
+  return mathRandom;
 }
 
 /**
  * Gera um boleto com dados aleatórios para campos não preenchidos.
  */
-export function gerarBoletoAleatorio(input?: Partial<BoletoInput>): BoletoJsonOutput {
+export function gerarBoletoAleatorio(
+  input?: Partial<BoletoInput>,
+  options?: GerarBoletoOptions,
+): BoletoJsonOutput {
+  const rng = resolveRng(options);
   const bankIds = Object.keys(banksRegistry) as BankId[];
-  const chooseBank = (): BankId => bankIds[randomInt(0, bankIds.length - 1)]!;
+  const chooseBank = (): BankId => bankIds[randomInt(0, bankIds.length - 1, rng)]!;
 
   const provided: Partial<BoletoInput> = input ?? {};
   const banco = provided.banco ?? chooseBank();
@@ -95,17 +116,17 @@ export function gerarBoletoAleatorio(input?: Partial<BoletoInput>): BoletoJsonOu
 
   const defaults: Partial<BoletoInput> = {
     banco,
-    valorDocumento: randomInt(1, 99_999),
-    nossoNumero: gerarNossoNumero(bank.options),
-    agencia: randomInt(1, 9_999),
-    codigoCedente: randomInt(1, 9_999_999),
+    valorDocumento: randomInt(1, 99_999, rng),
+    nossoNumero: gerarNossoNumero(bank.options, rng),
+    agencia: randomInt(1, 9_999, rng),
+    codigoCedente: randomInt(1, 9_999_999, rng),
   };
 
   const merged = { ...defaults, ...provided };
 
   // Regra de negócio específica: carteiras variam conforme o banco
   if (merged.carteira == null) {
-    merged.carteira = gerarCarteira(bank.options);
+    merged.carteira = gerarCarteira(bank.options, rng);
   }
 
   return criarBoleto(merged);
@@ -114,6 +135,9 @@ export function gerarBoletoAleatorio(input?: Partial<BoletoInput>): BoletoJsonOu
 /**
  * Função principal exportada para o utilizador final.
  */
-export function gerarBoleto(input?: Partial<BoletoInput>): BoletoJsonOutput {
-  return gerarBoletoAleatorio(input);
+export function gerarBoleto(
+  input?: Partial<BoletoInput>,
+  options?: GerarBoletoOptions,
+): BoletoJsonOutput {
+  return gerarBoletoAleatorio(input, options);
 }

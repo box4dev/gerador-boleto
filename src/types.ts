@@ -1,5 +1,18 @@
+import type { Rng } from './util/random.ts';
+
+/** Lista de bancos suportados em tempo de execução */
+export const BANCOS = ['bradesco', 'santander', 'caixa', 'itau'] as const;
+
 /** IDs dos bancos com implementação emissor disponível */
-export type BankId = 'bradesco' | 'santander' | 'caixa' | 'itau';
+export type BankId = (typeof BANCOS)[number];
+
+/** Opções de controle da geração (não aparecem no JSON de saída) */
+export interface GerarBoletoOptions {
+  /** Semente para geração determinística (número ou string) */
+  seed?: number | string;
+  /** Gerador pseudoaleatório customizado (tem precedência sobre seed) */
+  rng?: Rng;
+}
 
 /** Payload mínimo compartilhado + campos específicos por banco */
 export interface BoletoInputBase {
@@ -11,6 +24,12 @@ export interface BoletoInputBase {
   agencia: number | string;
   codigoCedente: number | string;
   carteira: number | string;
+  localPagamento?: string;
+  instrucoesPagamento?: string;
+  identificadorEmissao?: number | string;
+  numeroDocumento?: number | string;
+  cedente?: string;
+  cedenteCnpj?: string;
   [key: string]: unknown;
 }
 

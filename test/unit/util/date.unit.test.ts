@@ -21,6 +21,22 @@ describe('Unit › Util › normalizeDate', () => {
     assert.equal(result.getUTCDate(), 17);
   });
 
+  it('deve aceitar string no formato brasileiro DD/MM/YYYY', () => {
+    const result = normalizeDate('17/05/2026');
+    assert.equal(result.getUTCFullYear(), 2026);
+    assert.equal(result.getUTCMonth(), 4);
+    assert.equal(result.getUTCDate(), 17);
+    assert.equal(result.toISOString(), '2026-05-17T00:00:00.000Z');
+  });
+
+  it('deve aceitar ano bissexto em DD/MM/YYYY e rejeitar datas inexistentes', () => {
+    assert.equal(normalizeDate('29/02/2024').toISOString(), '2024-02-29T00:00:00.000Z');
+    assert.throws(() => normalizeDate('29/02/2025'), /Data inválida/);
+    assert.throws(() => normalizeDate('31/02/2026'), /Data inválida/);
+    assert.throws(() => normalizeDate('32/01/2026'), /Data inválida/);
+    assert.throws(() => normalizeDate('15/13/2026'), /Data inválida/);
+  });
+
   it('deve normalizar para meia-noite UTC', () => {
     const result = normalizeDate(new Date('2026-05-17T15:30:45.123Z'));
     assert.equal(result.getUTCHours(), 0);
